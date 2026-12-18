@@ -872,8 +872,15 @@ def get_longest_soft_clipped_bases(read):
 
 def background_freqs(seq):
     """Function that takes as input the sequence of the nucletide frequencies in the realignment interval"""
+    """Calculate background nucleotide frequencies for realignment.
 
-    return{nucleotide: seq.count(nucleotide)/len(seq) for nucleotide in 'ATCG'}
+    Use a minimum count of one to prevent division by zero
+    when a nucleotide is absent from the interval.
+    """
+    return {
+        nucleotide: max(1, seq.count(nucleotide)) / len(seq)
+        for nucleotide in 'ATCG'
+    }
 
 
 
